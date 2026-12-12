@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Node definitions for the synthetic four-way signalised intersection.
+
+    A single traffic-light-controlled junction ("C") sits at the origin, with
+    four 250 m approach arms terminating at dead-end nodes. The 250 m arm
+    length is chosen so that queues under the high-demand scenario can form
+    without spilling back off the network, which would corrupt the queue-length
+    and waiting-time measurements.
+-->
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+
+    <!-- Signalised junction under optimisation -->
+    <node id="C" x="0.0"    y="0.0"    type="traffic_light" tlType="static" tl="C"/>
+
+    <!-- Approach / exit terminals -->
+    <node id="N" x="0.0"    y="250.0"  type="priority"/>
+    <node id="S" x="0.0"    y="-250.0" type="priority"/>
+    <node id="E" x="250.0"  y="0.0"    type="priority"/>
+    <node id="W" x="-250.0" y="0.0"    type="priority"/>
+
+</nodes>

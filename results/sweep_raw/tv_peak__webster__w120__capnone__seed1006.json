@@ -1,0 +1,22 @@
+{
+  "scenario": "tv_peak",
+  "mode": "webster",
+  "window_s": 120,
+  "cycle_cap_s": null,
+  "seed": 1006,
+  "metrics": {
+    "waiting_time": 43.00221238938053,
+    "queue_length": 44.75555555555555,
+    "travel_time": 90.53097345132744,
+    "throughput": 3616.0,
+    "co2": 235.0977857743363,
+    "stops": 0.9767699115044248
+  },
+  "n_replans": 7,
+  "cycle_min": 64,
+  "cycle_max": 196,
+  "cycle_mean": 87.375,
+  "decision_time_ms_mean": 0.03850000211969018,
+  "decision_time_ms_max": 0.05290000990498811,
+  "wallclock_s": 1.285104513168335
+}

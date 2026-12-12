@@ -1,0 +1,18 @@
+# Python packages for the FYP traffic signal optimisation system.
+# Python 3.12 recommended (3.13 and 3.14 also work).
+#
+# Install with (from this folder):
+#     py -3.12 -m pip install -r requirements.txt
+#
+# The four SUMO packages must all be the same version as each other.
+
+eclipse-sumo==1.27.1   # SUMO itself: sumo, sumo-gui, netedit, netconvert
+libsumo==1.27.1        # in-process simulation backend
+traci==1.27.1          # socket backend, used to drive sumo-gui
+sumolib==1.27.1        # network parsing and SUMO program lookup
+
+# Not pinned in the report (Table 4.2). Last tested with matplotlib 3.11,
+# numpy 2.5 and scipy 1.18.
+matplotlib>=3.8
+numpy>=1.26
+scipy>=1.11

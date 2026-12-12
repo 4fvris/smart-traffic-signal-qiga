@@ -1,0 +1,450 @@
+==============================================================================
+ QUANTUM-INSPIRED OPTIMISATION OF TRAFFIC SIGNAL TIMING - SYSTEM README
+==============================================================================
+
+ Project : Quantum-Inspired Optimization Algorithms for Smart City Traffic
+           Flow Management
+ Author  : Mohammed Faris Farook (TP071862)
+           BEng (Hons) Computer Engineering, Asia Pacific University (APU)
+ Updated : 7 October 2026
+
+This folder holds the complete Phase 2 system: the simulated junction, the
+traffic scenarios, the four control methods, the graphical user interface
+(GUI), the experiment runners, and every result and figure used in the
+report.
+
+The system compares four ways of timing the traffic signals at a simulated
+four-way, four-phase signalised intersection:
+
+  Method                               Role in the study
+  -----------------------------------  ---------------------------------------
+  Fixed-Time (Webster's method)        Conventional baseline
+  Genetic Algorithm (GA)               Classical optimisation benchmark
+  Quantum-Inspired GA (QIGA)           Proposed method
+  Rolling-horizon adaptive control     Closed-loop extension (re-times the
+                                       signal during the run)
+
+CONTENTS
+  1.  Quick start (if Python is already installed)
+  2.  Installing on a new computer, from scratch
+  3.  Checking the installation
+  4.  Running the GUI
+  5.  Using the GUI
+  6.  Other scripts
+  7.  Re-running the full experiment campaign
+  8.  Folder and file guide
+  9.  Troubleshooting
+  10. Differences between the GUI and the report
+  11. Change log
+
+
+------------------------------------------------------------------------------
+1. QUICK START
+------------------------------------------------------------------------------
+
+  1. Double-click  setup_windows.bat   (installs everything, once)
+  2. Double-click  run_gui.bat         (opens the GUI)
+
+If either step fails, follow Section 2 step by step.
+
+
+------------------------------------------------------------------------------
+2. INSTALLING ON A NEW COMPUTER, FROM SCRATCH
+------------------------------------------------------------------------------
+
+Tested on: Windows 10/11 (64-bit), Python 3.12, SUMO 1.27.1. You need an
+internet connection for the installation (about 300 MB of downloads); after
+that the system runs offline.
+
+STEP 1 - Copy the project folder
+  Copy the whole "fyp" folder (the one that contains SETUP_GUIDE.txt, src,
+  config, network ...) to a simple location, for example:
+
+      C:\FYP\fyp
+
+  Avoid running it from inside a .zip file, and avoid OneDrive-synced
+  folders, which can lock files while the experiments are writing results.
+
+STEP 2 - Install Python 3.12 (64-bit)
+  a. Go to https://www.python.org/downloads/windows/
+  b. Download "Windows installer (64-bit)" for the latest Python 3.12.x
+     release. (Python 3.13 and 3.14 also work. Do not use a newer version
+     until the SUMO packages in Step 3 publish files for it.)
+  c. Run the installer. On the FIRST screen:
+       [x] tick  "Add python.exe to PATH"
+     then click "Install Now". "Install Now" includes tcl/tk (needed by the
+     GUI), pip and the "py" launcher. If you choose "Customize installation"
+     instead, keep "tcl/tk and IDLE", "pip" and "py launcher" ticked.
+  d. Open a NEW Command Prompt (Start menu > type "cmd") and check:
+
+         py -3.12 --version
+
+     It should print "Python 3.12.x".
+
+STEP 3 - Install SUMO and the Python packages
+  Easiest: double-click  setup_windows.bat  in the fyp folder. It installs
+  everything in requirements.txt and then runs a self-test (Section 3).
+
+  Or do it by hand in a Command Prompt:
+
+      cd C:\FYP\fyp
+      py -3.12 -m pip install --upgrade pip
+      py -3.12 -m pip install -r requirements.txt
+
+  requirements.txt installs:
+      eclipse-sumo 1.27.1   SUMO itself (sumo, sumo-gui, netedit, netconvert)
+      libsumo 1.27.1        fast in-process simulation backend
+      traci 1.27.1          socket backend, used to drive sumo-gui
+      sumolib 1.27.1        network parsing and SUMO program lookup
+      matplotlib, numpy, scipy
+
+  Installing SUMO through pip (eclipse-sumo) means no separate installer
+  and no environment variables are needed.
+
+  OPTIONAL - the SUMO Windows installer. If you also want SUMO in the Start
+  menu (for example to open netedit from there), install
+  "sumo-win64-1.27.1.msi" from https://sumo.dlr.de/docs/Downloads.php
+  (older versions are listed on the same page). Use exactly 1.27.1: the
+  installer sets SUMO_HOME, and a different version there would be picked
+  up instead of the pip copy for the SUMO-GUI view.
+
+STEP 4 - Check it works
+  See Section 3.
+
+STEP 5 - (Optional) Visual Studio Code
+  The project includes ready-made VS Code run configurations.
+  a. Install VS Code from https://code.visualstudio.com/ and, inside it,
+     the "Python" extension by Microsoft.
+  b. File > Open Folder... and choose the fyp folder itself (the one that
+     contains .vscode and src), not a folder above it.
+  c. Press Ctrl+Shift+P > "Python: Select Interpreter" > choose Python 3.12.
+  d. Open the Run and Debug panel (Ctrl+Shift+D), pick "1 · Launch GUI"
+     and press F5.
+
+
+------------------------------------------------------------------------------
+3. CHECKING THE INSTALLATION
+------------------------------------------------------------------------------
+
+setup_windows.bat runs these checks automatically. To run them by hand,
+open a Command Prompt in the src folder:
+
+    cd C:\FYP\fyp\src
+
+  a. Simulation backend:
+
+         py -3.12 -c "import simulation; print('backend:', simulation.backend_name())"
+
+     Expected:   backend: libsumo
+     If it says "traci", libsumo is missing - re-run Step 3. Everything
+     still works on traci, but about 29 times slower.
+
+  b. One simulation of every scenario (a few seconds in total):
+
+         py -3.12 simulation.py
+
+  c. The Webster baseline for every scenario (seconds):
+
+         py -3.12 fixed_time.py
+
+     The green splits should match Table 4.12 of the report, e.g.
+     tv_switch -> [16, 11, 16, 11], cycle 74 s.
+
+
+------------------------------------------------------------------------------
+4. RUNNING THE GUI
+------------------------------------------------------------------------------
+
+Any one of these:
+
+  - Double-click  run_gui.bat  in the fyp folder.
+  - Command Prompt:   cd C:\FYP\fyp\src
+                      py -3.12 gui.py
+  - VS Code: "1 · Launch GUI" (F5).
+
+Always run the Python scripts from inside src (the .bat files and the VS
+Code configurations do this for you). The modules import each other by name.
+
+
+------------------------------------------------------------------------------
+5. USING THE GUI
+------------------------------------------------------------------------------
+
+LEFT COLUMN - controls
+  Traffic scenario   One of the seven scenarios (Table 4.5). The badge shows
+                     its family: STEADY (validation control) or TIME-VARYING
+                     (primary test). Default: tv_switch.
+  Control method     Fixed-Time (Webster), Genetic Algorithm, QIGA (proposed),
+                     Adaptive (Webster) or Adaptive (QIGA). Default: QIGA.
+  Generations        Search budget for GA/QIGA, 5 to 100. Default 15. The
+                     reported results used 50; a warning appears below 25.
+  Traffic seed       The random traffic realisation, so a run can be repeated
+                     exactly. Default 1000 (the first training seed).
+
+  Run selected method   Runs the chosen method on a background thread.
+  Compare all methods   Runs Fixed-Time, GA, QIGA and Adaptive (Webster) in
+                        turn on the same scenario and seed.
+  SUMO-GUI              Opens the SUMO microscopic simulator running the best
+                        plan found in this session (or the Webster plan if
+                        nothing has run yet). Press the green PLAY button in
+                        the SUMO window; the delay is preset to 60 ms.
+  Export CSV            Saves every result row (plan, cycle, all six metrics,
+                        improvement) to a CSV file, by default in results\.
+  Save chart            Saves the chart on the visible tab at 300 dpi
+                        (Comparison, Convergence or Scenario tabs).
+  Clear                 Discards the results and resets the charts.
+
+  PROGRESS panel        Current stage, progress bar, generation, best fitness,
+                        elapsed time and estimated time left.
+
+RIGHT SIDE - four tabs
+  Comparison    Summary tiles, the results table and the improvement chart,
+                each method against the Webster fixed-time baseline.
+  Convergence   Best fitness per generation, drawn LIVE while GA/QIGA run.
+                Lower is better; the dashed line at 0.80 is the fixed-time
+                baseline, so anything below it beats fixed-time control.
+  Junction      Animated signal heads and a modelled queue for the plan being
+                shown, plus a cycle-composition bar for every method.
+  Scenario      The demand profile of the selected scenario.
+
+HOW LONG A RUN TAKES
+  Fixed-Time      about 1 second (one simulation).
+  Adaptive        a few seconds.
+  GA / QIGA       roughly 5 to 15 seconds per generation per method,
+                  depending on the computer and scenario: about 1.5 to 4
+                  minutes at 15 generations, 5 to 12 minutes at 50.
+  Compare all     the sum of the above.
+
+FOR A LIVE DEMONSTRATION
+  - Use a time-varying scenario (tv_switch is the clearest) and 15 to 25
+    generations so the run finishes in a few minutes.
+  - A single GUI run uses ONE training seed. It will not reproduce the
+    report's percentages, which are means over 10 runs measured on five
+    held-out test seeds. On a short run QIGA can finish behind GA; this is
+    run-to-run variation, explained in Section 5.2 of the report.
+  - On steady scenarios the optimisers are not expected to beat Webster
+    (they are the validation control). The GUI says so when it happens.
+
+
+------------------------------------------------------------------------------
+6. OTHER SCRIPTS (run from src)
+------------------------------------------------------------------------------
+
+  Command                         What it does                       Time
+  ------------------------------  ---------------------------------  -------
+  py -3.12 simulation.py          One run of every scenario          seconds
+  py -3.12 fixed_time.py          Webster calculation, all scenarios seconds
+  py -3.12 visualise.py tv_switch webster
+                                  SUMO-GUI with a chosen plan:       -
+                                  webster | best | default |
+                                  four green times e.g. 25,15,23,13
+  py -3.12 adaptive.py            Adaptive controller, all modes,    ~1 min
+                                  time-varying scenarios
+  py -3.12 stats.py               Statistics tables for Chapter 5    seconds
+  py -3.12 emit_tables.py         Report tables, from results\       seconds
+  py -3.12 figures_ch2.py         Chapter 2 figures -> figures\ch2   seconds
+  py -3.12 figures_ch4.py         Chapter 4 figures -> figures\ch4   seconds
+  py -3.12 figures_ch5.py         Chapter 5 figures -> figures\ch5   seconds
+  py -3.12 figures.py             Queue comparison figure            seconds
+  py -3.12 demand.py              Rebuilds demand\*.rou.xml and      seconds
+                                  config\*.sumocfg from config.py
+
+To save the statistics to the report file:
+
+    py -3.12 stats.py > ..\results\statistics_report.txt
+
+The network can be opened in netedit (pip copy of SUMO):
+
+    netedit ..\network\junction.net.xml
+
+
+------------------------------------------------------------------------------
+7. RE-RUNNING THE FULL EXPERIMENT CAMPAIGN
+------------------------------------------------------------------------------
+
+The results used in the report are already in results\. You only need this
+section to reproduce them.
+
+  a. Offline campaign: 7 scenarios x {GA, QIGA} x 10 runs = 140 runs, each
+     optimised on a training seed and scored on held-out seeds 90001-90005.
+     Over 100,000 traffic simulations in total.
+
+         set N_PROC=4
+         py -3.12 experiment.py
+
+     N_PROC is the number of runs done in parallel. Set it to the number of
+     CPU cores you can spare (leave one or two free). Check your cores with:
+
+         py -3.12 -c "import os; print(os.cpu_count())"
+
+     Measured for the report: 2 h 35 min with N_PROC=10 (results\campaign.log).
+     Rough estimates elsewhere: N_PROC=4 about 5 to 7 hours; N_PROC=2 about
+     10 to 14 hours. Plan to leave the computer running.
+
+     Results go one file per run into results\raw\. The runner is
+     RESUMABLE: if it stops, run it again and it skips finished runs. To
+     start from nothing, move the old results\raw folder elsewhere first.
+
+  b. Adaptive campaign, 280 simulations (1.3 min at N_PROC=10; a few
+     minutes on a laptop):
+
+         py -3.12 adaptive_experiment.py
+
+  c. Observation-window sweep, 930 simulations (3.9 min at N_PROC=10;
+     about 10 to 20 minutes on a laptop):
+
+         py -3.12 window_sweep.py
+
+  d. Then regenerate the statistics and figures (Section 6).
+
+The VS Code configuration "8 · FULL EXPERIMENT CAMPAIGN" sets N_PROC=10;
+lower it in .vscode\launch.json if the computer has fewer cores.
+
+
+------------------------------------------------------------------------------
+8. FOLDER AND FILE GUIDE
+------------------------------------------------------------------------------
+
+  fyp\
+    README.md                project overview
+    SETUP_GUIDE.txt          this file: full setup and usage guide
+    requirements.txt         Python packages and versions
+    setup_windows.bat        one-click installation and self-test
+    run_gui.bat              one-click GUI launch
+    .vscode\                 VS Code run configurations
+    config\                  SUMO configuration, one .sumocfg per scenario
+    demand\                  traffic demand, one route file per scenario
+    network\                 junction definition; junction.net.xml is the
+                             built network, junction.tll.xml the 12-phase
+                             signal program (Table 4.4)
+    src\                     all Python source (below)
+    results\                 experiment output
+      raw\                   one JSON per GA/QIGA run (140)
+      adaptive_raw\          one JSON per adaptive run
+      sweep_raw\             one JSON per window-sweep run
+      archive_5metric\       superseded five-metric results, kept for the
+                             record only
+      baselines.json         Webster baseline per scenario (Table 4.12)
+      statistics_report.txt  output of stats.py (Chapter 5 tables)
+      adaptive_results.json, window_sweep_results.json, *.log
+    figures\                 generated figures (ch2, ch4, ch5)
+
+  Source files (src\)
+    config.py              EVERY design constant: scenarios, timing limits,
+                           weights, algorithm parameters, seeds. The single
+                           source of truth - change values here only.
+    simulation.py          runs SUMO through libsumo and collects metrics
+    fixed_time.py          Webster's method (fixed-time baseline)
+    fitness.py             chromosome encoding/decoding, composite objective,
+                           evaluation cache
+    ga.py                  Genetic Algorithm
+    qiga.py                Quantum-Inspired Genetic Algorithm
+    delay_model.py         Webster delay model used by the adaptive controller
+    adaptive.py            rolling-horizon adaptive controller
+    demand.py              writes route files and .sumocfg files
+    gui.py                 the graphical user interface
+    visualise.py           opens sumo-gui with a chosen plan (socket TraCI)
+    experiment.py          offline GA/QIGA campaign
+    adaptive_experiment.py adaptive campaign
+    window_sweep.py        observation-window / cycle-cap sweep
+    stats.py               statistics (Wilcoxon signed-rank etc.)
+    emit_tables.py         report tables
+    figstyle.py            shared figure style
+    figures*.py            report figures
+
+
+------------------------------------------------------------------------------
+9. TROUBLESHOOTING
+------------------------------------------------------------------------------
+
+"'py' is not recognized" / "'python' is not recognized"
+    Python is not installed or not on PATH. Re-run the Python installer,
+    choose "Modify", and tick "py launcher" and "Add Python to environment
+    variables". Open a NEW Command Prompt afterwards.
+
+"No module named tkinter" / the GUI does not open
+    Python was installed without tcl/tk. Re-run the installer > Modify >
+    tick "tcl/tk and IDLE".
+
+"No module named libsumo" / backend prints "traci"
+    py -3.12 -m pip install libsumo==1.27.1
+    (If pip says no matching version, you are on an unsupported Python
+    version - install Python 3.12.)
+
+"Could not access configuration ... .sumocfg"
+    A config file is missing or was renamed. The code now repairs this
+    automatically; if it persists, run  py -3.12 demand.py  from src.
+
+SUMO-GUI button does nothing / sumo-gui not found
+    Run   py -3.12 -c "import sumolib; print(sumolib.checkBinary('sumo-gui'))"
+    It should print a full path ending in sumo-gui.exe. If it prints just
+    "sumo-gui", reinstall:  py -3.12 -m pip install eclipse-sumo==1.27.1
+    If a different SUMO version is installed with the Windows installer,
+    its SUMO_HOME setting takes priority - install 1.27.1 there as well,
+    or remove that SUMO_HOME environment variable.
+
+The SUMO window opens but nothing moves
+    Press the green PLAY button. Increase "Delay (ms)" to slow it down.
+
+GUI looks blurry or too large
+    Windows display scaling. The GUI is DPI-aware; set Display > Scale to
+    100-150% if text overflows on a small screen.
+
+Runs are much slower than the times above
+    Check the backend is libsumo (Section 3a). Close other heavy programs.
+
+Several Python versions installed
+    Always use the same one, e.g. "py -3.12", for installing and running.
+    In VS Code, select that interpreter (Section 2, Step 5c).
+
+
+------------------------------------------------------------------------------
+10. DIFFERENCES BETWEEN THE GUI AND THE REPORT
+------------------------------------------------------------------------------
+
+These are deliberate GUI settings, recorded so they can be explained if
+asked. They do not affect any result in the report, which all come from
+the campaign runners and results\ files.
+
+  - Generations default to 15 in the GUI (50 in the campaign) so that a
+    demonstration finishes in minutes.
+  - The GUI's adaptive controller re-plans every 90 s with a 110 s cycle
+    cap. The adaptive campaign reported in Table 5.7 uses a 45 s window;
+    90 s is one of the windows in the sweep (Table 5.8), where it improves
+    on the fixed plan for tv_switch.
+  - "Compare all methods" runs Adaptive (Webster) but not Adaptive (QIGA);
+    the latter can be run on its own from the Control method list.
+  - The SUMO-GUI view always uses traffic seed 1000.
+  - Results shown in the GUI are measured on the seed set in the GUI, not
+    on the held-out test seeds.
+
+
+------------------------------------------------------------------------------
+11. CHANGE LOG
+------------------------------------------------------------------------------
+
+7 October 2026 - maintenance release. No change to the GUI's functions,
+algorithms, parameters or results.
+
+  - Fixed: the seven scenario configuration files had been renamed to
+    "<scenario>.sumocfg.xml" (by a download), so every simulation, GUI run
+    and the SUMO-GUI view failed with "Could not access configuration".
+    Restored the correct ".sumocfg" names, and added config.sumocfg_path(),
+    used by simulation.py, adaptive.py and visualise.py, which also accepts
+    the ".sumocfg.xml" form and regenerates a missing file, so this cannot
+    break the system again.
+  - Fixed (GUI display only): the Convergence chart's axes were fixed at
+    start-up, so with more than 15 generations the curve ran off the right
+    edge, and fitness values above 0.86 were clipped. The axes now fit the
+    run, and the "curve is drawn here" hint disappears once drawing starts.
+  - Fixed: figures_ch2.py wrote to src\figures_ch2\ instead of
+    figures\ch2\ like every other figure script.
+  - Fixed: config\probe_oversat.sumocfg and probe_timevar.sumocfg contained
+    absolute Linux paths and could not run on Windows; they now use
+    relative paths like the other configuration files.
+  - Removed: superseded duplicate figures (old numbering) in figures\ch2
+    and figures\ch5, and stale Python cache folders.
+  - Added: requirements.txt, setup_windows.bat, run_gui.bat.
+  - Documentation converted from Markdown (.md) to plain text (.txt) and
+    brought up to date: this README now covers the GUI, the adaptive
+    controller and installation from scratch.

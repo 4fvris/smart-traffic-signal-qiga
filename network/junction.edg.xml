@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Edge definitions for the synthetic four-way signalised intersection.
+
+    Every approach carries four lanes so that turning movements can be given
+    dedicated lanes. This is what makes a four-phase protected signal plan
+    meaningful:
+
+        lane 0  (rightmost)  : right-turn only
+        lane 1               : through
+        lane 2               : through
+        lane 3  (leftmost)   : left-turn only
+
+    Two through lanes per approach give the intersection enough capacity that
+    the high-demand scenario stresses the controller without saturating the
+    network outright.
+
+    Speed limit is 13.89 m/s (50 km/h), the standard Malaysian urban limit.
+-->
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+
+    <!-- Incoming approaches -->
+    <edge id="N_in" from="N" to="C" numLanes="4" speed="13.89" priority="2"/>
+    <edge id="S_in" from="S" to="C" numLanes="4" speed="13.89" priority="2"/>
+    <edge id="E_in" from="E" to="C" numLanes="4" speed="13.89" priority="2"/>
+    <edge id="W_in" from="W" to="C" numLanes="4" speed="13.89" priority="2"/>
+
+    <!-- Outgoing exits -->
+    <edge id="N_out" from="C" to="N" numLanes="4" speed="13.89" priority="2"/>
+    <edge id="S_out" from="C" to="S" numLanes="4" speed="13.89" priority="2"/>
+    <edge id="E_out" from="C" to="E" numLanes="4" speed="13.89" priority="2"/>
+    <edge id="W_out" from="C" to="W" numLanes="4" speed="13.89" priority="2"/>
+
+</edges>

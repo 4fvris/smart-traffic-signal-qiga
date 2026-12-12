@@ -1,0 +1,158 @@
+[00:15:38] ====================================================================
+[00:15:38] CAMPAIGN START  tasks=140  pending=140  processes=2
+[00:15:38] weights={'waiting_time': 0.3, 'queue_length': 0.2, 'travel_time': 0.15, 'throughput': 0.1, 'co2': 0.1, 'stops': 0.15}
+[00:15:38] GA gens=50 pop=20 | QIGA gens=50 pop=20
+[00:15:38] ====================================================================
+[00:15:50] baselines written for 7 scenarios
+[00:17:44] (1/140) done  ga__low__run00.json  fit=0.7650 imp=+4.4% sims=481 [113s]  | elapsed 1.9m eta 263.9m
+[00:17:54] (2/140) done  ga__low__run01.json  fit=0.7589 imp=+5.1% sims=506 [123s]  | elapsed 2.1m eta 142.7m
+[00:19:17] (3/140) done  ga__low__run02.json  fit=0.6969 imp=+12.9% sims=436 [93s]  | elapsed 3.5m eta 157.7m
+[00:19:26] (4/140) done  ga__low__run03.json  fit=0.7216 imp=+9.8% sims=501 [92s]  | elapsed 3.6m eta 122.5m
+[00:20:25] (5/140) done  ga__low__run04.json  fit=0.7189 imp=+10.1% sims=502 [68s]  | elapsed 4.6m eta 123.8m
+[00:20:32] (6/140) done  ga__low__run05.json  fit=0.7019 imp=+12.3% sims=551 [66s]  | elapsed 4.7m eta 104.9m
+[00:21:17] (7/140) done  ga__low__run06.json  fit=0.7550 imp=+5.6% sims=441 [52s]  | elapsed 5.5m eta 103.6m
+[09:17:19] ====================================================================
+[09:17:19] CAMPAIGN START  tasks=140  pending=131  processes=10
+[09:17:19] weights={'waiting_time': 0.3, 'queue_length': 0.2, 'travel_time': 0.15, 'throughput': 0.1, 'co2': 0.1, 'stops': 0.15}
+[09:17:19] GA gens=50 pop=20 | QIGA gens=50 pop=20
+[09:17:19] ====================================================================
+[09:19:58] (1/131) done  ga__low__run09.json  fit=0.7096 imp=+11.3% sims=449 [158s]  | elapsed 2.6m eta 343.8m
+[09:20:11] (2/131) done  ga__low__run07.json  fit=0.7972 imp=+0.3% sims=481 [171s]  | elapsed 2.9m eta 185.3m
+[09:20:28] (3/131) done  ga__low__run08.json  fit=0.7213 imp=+9.8% sims=514 [188s]  | elapsed 3.2m eta 134.5m
+[09:22:17] (4/131) done  qiga__low__run06.json  fit=0.7434 imp=+7.1% sims=908 [297s]  | elapsed 5.0m eta 157.4m
+[09:23:03] (5/131) done  qiga__low__run00.json  fit=0.7438 imp=+7.0% sims=972 [343s]  | elapsed 5.7m eta 144.6m
+[09:23:14] (6/131) done  qiga__low__run01.json  fit=0.7546 imp=+5.7% sims=949 [354s]  | elapsed 5.9m eta 123.3m
+[09:23:22] (7/131) done  qiga__low__run02.json  fit=0.6858 imp=+14.3% sims=958 [362s]  | elapsed 6.1m eta 107.2m
+[09:23:28] (8/131) done  qiga__low__run05.json  fit=0.7389 imp=+7.6% sims=998 [368s]  | elapsed 6.1m eta 94.5m
+[09:23:28] (9/131) done  qiga__low__run03.json  fit=0.7192 imp=+10.1% sims=1004 [368s]  | elapsed 6.2m eta 83.4m
+[09:23:37] (10/131) done  qiga__low__run04.json  fit=0.7984 imp=+0.2% sims=1012 [377s]  | elapsed 6.3m eta 76.2m
+[09:25:34] (11/131) done  qiga__low__run07.json  fit=0.8258 imp=-3.2% sims=934 [336s]  | elapsed 8.2m eta 90.0m
+[09:25:59] (12/131) done  qiga__low__run09.json  fit=0.7469 imp=+6.6% sims=946 [330s]  | elapsed 8.7m eta 85.9m
+[09:26:05] (13/131) done  qiga__low__run08.json  fit=0.7179 imp=+10.3% sims=966 [353s]  | elapsed 8.8m eta 79.5m
+[09:27:15] (14/131) done  ga__medium__run00.json  fit=0.7264 imp=+9.2% sims=446 [299s]  | elapsed 9.9m eta 83.0m
+[09:29:10] (15/131) done  ga__medium__run03.json  fit=0.7695 imp=+3.8% sims=468 [348s]  | elapsed 11.9m eta 91.7m
+[09:29:12] (16/131) done  ga__medium__run01.json  fit=0.8145 imp=-1.8% sims=487 [368s]  | elapsed 11.9m eta 85.3m
+[09:29:18] (17/131) done  ga__medium__run02.json  fit=0.7718 imp=+3.5% sims=485 [363s]  | elapsed 12.0m eta 80.3m
+[09:29:36] (18/131) done  ga__medium__run05.json  fit=0.8064 imp=-0.8% sims=512 [368s]  | elapsed 12.3m eta 77.1m
+[09:29:47] (19/131) done  ga__medium__run04.json  fit=0.7466 imp=+6.7% sims=516 [379s]  | elapsed 12.5m eta 73.5m
+[09:29:50] (20/131) done  ga__medium__run06.json  fit=0.7913 imp=+1.1% sims=570 [373s]  | elapsed 12.5m eta 69.4m
+[09:30:56] (21/131) done  ga__medium__run07.json  fit=0.8215 imp=-2.7% sims=428 [322s]  | elapsed 13.6m eta 71.4m
+[09:31:46] (22/131) done  ga__medium__run08.json  fit=0.8134 imp=-1.7% sims=468 [347s]  | elapsed 14.4m eta 71.6m
+[09:31:55] (23/131) done  ga__medium__run09.json  fit=0.7913 imp=+1.1% sims=473 [350s]  | elapsed 14.6m eta 68.5m
+[09:38:13] (24/131) done  qiga__medium__run00.json  fit=0.7264 imp=+9.2% sims=906 [658s]  | elapsed 20.9m eta 93.2m
+[09:40:05] (25/131) done  qiga__medium__run06.json  fit=0.7838 imp=+2.0% sims=947 [615s]  | elapsed 22.8m eta 96.5m
+[09:40:57] (26/131) done  qiga__medium__run02.json  fit=0.7812 imp=+2.4% sims=941 [706s]  | elapsed 23.6m eta 95.4m
+[09:41:04] (27/131) done  qiga__medium__run01.json  fit=0.8215 imp=-2.7% sims=935 [714s]  | elapsed 23.8m eta 91.5m
+[09:41:22] (28/131) done  qiga__medium__run04.json  fit=0.7531 imp=+5.9% sims=973 [706s]  | elapsed 24.0m eta 88.4m
+[09:41:48] (29/131) done  qiga__medium__run03.json  fit=0.7542 imp=+5.7% sims=993 [751s]  | elapsed 24.5m eta 86.1m
+[09:42:04] (30/131) done  qiga__medium__run07.json  fit=0.7737 imp=+3.3% sims=903 [668s]  | elapsed 24.8m eta 83.3m
+[09:42:09] (31/131) done  qiga__medium__run05.json  fit=0.8548 imp=-6.9% sims=1010 [742s]  | elapsed 24.8m eta 80.1m
+[09:42:45] (32/131) done  qiga__medium__run08.json  fit=0.8343 imp=-4.3% sims=928 [659s]  | elapsed 25.4m eta 78.7m
+[09:43:17] (33/131) done  qiga__medium__run09.json  fit=0.7943 imp=+0.7% sims=941 [682s]  | elapsed 26.0m eta 77.1m
+[09:46:20] (34/131) done  ga__high__run00.json  fit=0.7835 imp=+2.1% sims=448 [487s]  | elapsed 29.0m eta 82.8m
+[09:48:17] (35/131) done  ga__high__run01.json  fit=0.8286 imp=-3.6% sims=406 [492s]  | elapsed 31.0m eta 84.9m
+[09:49:57] (36/131) done  ga__high__run03.json  fit=0.7824 imp=+2.2% sims=475 [533s]  | elapsed 32.6m eta 86.1m
+[09:50:03] (37/131) done  ga__high__run02.json  fit=0.7843 imp=+2.0% sims=476 [546s]  | elapsed 32.7m eta 83.2m
+[09:50:16] (38/131) done  ga__high__run04.json  fit=0.8037 imp=-0.5% sims=456 [534s]  | elapsed 32.9m eta 80.6m
+[09:50:58] (39/131) done  ga__high__run06.json  fit=0.7877 imp=+1.5% sims=517 [534s]  | elapsed 33.7m eta 79.4m
+[09:51:04] (40/131) done  ga__high__run09.json  fit=0.7549 imp=+5.6% sims=473 [535s]  | elapsed 33.7m eta 76.8m
+[09:51:30] (41/131) done  ga__high__run05.json  fit=0.8250 imp=-3.1% sims=499 [582s]  | elapsed 34.2m eta 75.0m
+[10:03:35] (42/131) done  qiga__high__run00.json  fit=0.7857 imp=+1.8% sims=976 [1250s]  | elapsed 46.3m eta 98.0m
+[10:05:48] (43/131) done  qiga__high__run01.json  fit=0.7510 imp=+6.1% sims=947 [1351s]  | elapsed 48.5m eta 99.2m
+[10:09:04] (44/131) done  qiga__high__run02.json  fit=0.7794 imp=+2.6% sims=971 [1364s]  | elapsed 51.7m eta 102.3m
+[10:09:11] (45/131) done  ga__asymmetric__run00.json  fit=0.8122 imp=-1.5% sims=419 [335s]  | elapsed 51.9m eta 99.1m
+[10:09:19] (46/131) done  qiga__high__run03.json  fit=0.7672 imp=+4.1% sims=902 [1261s]  | elapsed 52.0m eta 96.1m
+[10:10:37] (47/131) done  qiga__high__run06.json  fit=0.7938 imp=+0.8% sims=988 [1221s]  | elapsed 53.3m eta 95.2m
+[10:11:16] (48/131) done  qiga__high__run04.json  fit=0.7782 imp=+2.7% sims=925 [1279s]  | elapsed 53.9m eta 93.3m
+[10:12:05] (49/131) done  ga__asymmetric__run01.json  fit=0.7052 imp=+11.8% sims=440 [377s]  | elapsed 54.8m eta 91.6m
+[10:12:34] (50/131) done  qiga__high__run05.json  fit=0.7867 imp=+1.7% sims=966 [1351s]  | elapsed 55.2m eta 89.5m
+[10:12:46] (51/131) done  qiga__high__run08.json  fit=0.7408 imp=+7.4% sims=944 [1303s]  | elapsed 55.5m eta 87.0m
+[10:12:52] (52/131) done  qiga__high__run07.json  fit=0.7449 imp=+6.9% sims=943 [1314s]  | elapsed 55.6m eta 84.4m
+[10:14:40] (53/131) done  qiga__high__run09.json  fit=0.7919 imp=+1.0% sims=996 [1390s]  | elapsed 57.4m eta 84.4m
+[10:15:33] (54/131) done  ga__asymmetric__run02.json  fit=0.7280 imp=+9.0% sims=469 [389s]  | elapsed 58.2m eta 83.0m
+[10:15:39] (55/131) done  ga__asymmetric__run03.json  fit=0.7497 imp=+6.3% sims=489 [388s]  | elapsed 58.3m eta 80.6m
+[10:15:46] (56/131) done  ga__asymmetric__run04.json  fit=0.6696 imp=+16.3% sims=471 [387s]  | elapsed 58.4m eta 78.3m
+[10:17:03] (57/131) done  ga__asymmetric__run05.json  fit=0.7326 imp=+8.4% sims=485 [386s]  | elapsed 59.7m eta 77.5m
+[10:17:18] (58/131) done  ga__asymmetric__run06.json  fit=0.6280 imp=+21.5% sims=505 [362s]  | elapsed 60.0m eta 75.5m
+[10:18:12] (59/131) done  ga__asymmetric__run07.json  fit=0.7354 imp=+8.1% sims=442 [367s]  | elapsed 60.9m eta 74.3m
+[10:18:58] (60/131) done  ga__asymmetric__run09.json  fit=0.7435 imp=+7.1% sims=453 [372s]  | elapsed 61.6m eta 72.9m
+[10:19:12] (61/131) done  ga__asymmetric__run08.json  fit=0.7716 imp=+3.5% sims=496 [398s]  | elapsed 61.9m eta 71.0m
+[10:26:59] (62/131) done  qiga__asymmetric__run00.json  fit=0.7589 imp=+5.1% sims=997 [846s]  | elapsed 69.7m eta 77.5m
+[10:29:19] (63/131) done  qiga__asymmetric__run02.json  fit=0.7142 imp=+10.7% sims=898 [826s]  | elapsed 72.0m eta 77.7m
+[10:29:44] (64/131) done  qiga__asymmetric__run01.json  fit=0.6995 imp=+12.6% sims=978 [904s]  | elapsed 72.4m eta 75.8m
+[10:30:15] (65/131) done  qiga__asymmetric__run04.json  fit=0.6987 imp=+12.7% sims=975 [870s]  | elapsed 72.9m eta 74.1m
+[10:30:25] (66/131) done  qiga__asymmetric__run06.json  fit=0.6124 imp=+23.5% sims=1003 [787s]  | elapsed 73.1m eta 72.0m
+[10:30:43] (67/131) done  qiga__asymmetric__run03.json  fit=0.7585 imp=+5.2% sims=1007 [904s]  | elapsed 73.4m eta 70.1m
+[10:31:46] (68/131) done  qiga__asymmetric__run05.json  fit=0.7301 imp=+8.7% sims=996 [884s]  | elapsed 74.5m eta 69.0m
+[10:32:51] (69/131) done  qiga__asymmetric__run07.json  fit=0.7139 imp=+10.8% sims=975 [879s]  | elapsed 75.5m eta 67.9m
+[10:33:27] (70/131) done  qiga__asymmetric__run09.json  fit=0.7648 imp=+4.4% sims=995 [856s]  | elapsed 76.1m eta 66.3m
+[10:33:35] (71/131) done  qiga__asymmetric__run08.json  fit=0.7776 imp=+2.8% sims=969 [877s]  | elapsed 76.3m eta 64.4m
+[10:35:07] (72/131) done  ga__tv_peak__run00.json  fit=0.7076 imp=+11.5% sims=438 [489s]  | elapsed 77.8m eta 63.8m
+[10:37:14] (73/131) done  ga__tv_peak__run02.json  fit=0.7687 imp=+3.9% sims=418 [450s]  | elapsed 79.9m eta 63.5m
+[10:37:42] (74/131) done  ga__tv_peak__run01.json  fit=0.6970 imp=+12.9% sims=437 [503s]  | elapsed 80.4m eta 61.9m
+[10:38:47] (75/131) done  ga__tv_peak__run04.json  fit=0.6550 imp=+18.1% sims=472 [502s]  | elapsed 81.5m eta 60.8m
+[10:39:12] (76/131) done  ga__tv_peak__run03.json  fit=0.7193 imp=+10.1% sims=488 [537s]  | elapsed 81.9m eta 59.3m
+[10:40:07] (77/131) done  ga__tv_peak__run05.json  fit=0.7414 imp=+7.3% sims=504 [564s]  | elapsed 82.8m eta 58.1m
+[10:40:52] (78/131) done  ga__tv_peak__run06.json  fit=0.7559 imp=+5.5% sims=552 [545s]  | elapsed 83.5m eta 56.8m
+[10:41:45] (79/131) done  ga__tv_peak__run09.json  fit=0.6790 imp=+15.1% sims=469 [490s]  | elapsed 84.4m eta 55.6m
+[10:41:57] (80/131) done  ga__tv_peak__run08.json  fit=0.7423 imp=+7.2% sims=478 [510s]  | elapsed 84.6m eta 54.0m
+[10:42:54] (81/131) done  ga__tv_peak__run07.json  fit=0.6842 imp=+14.5% sims=535 [603s]  | elapsed 85.6m eta 52.8m
+[10:52:25] (82/131) done  qiga__tv_peak__run00.json  fit=0.6914 imp=+13.6% sims=924 [1037s]  | elapsed 95.1m eta 56.8m
+[10:56:04] (83/131) done  qiga__tv_peak__run01.json  fit=0.6733 imp=+15.8% sims=973 [1129s]  | elapsed 98.7m eta 57.1m
+[10:56:19] (84/131) done  qiga__tv_peak__run04.json  fit=0.6623 imp=+17.2% sims=908 [1026s]  | elapsed 99.0m eta 55.4m
+[10:56:57] (85/131) done  qiga__tv_peak__run02.json  fit=0.7324 imp=+8.4% sims=1002 [1155s]  | elapsed 99.6m eta 53.9m
+[10:58:50] (86/131) done  qiga__tv_peak__run06.json  fit=0.7190 imp=+10.1% sims=981 [1079s]  | elapsed 101.5m eta 53.1m
+[10:59:16] (87/131) done  qiga__tv_peak__run03.json  fit=0.7235 imp=+9.6% sims=1005 [1230s]  | elapsed 102.0m eta 51.6m
+[10:59:30] (88/131) done  qiga__tv_peak__run05.json  fit=0.6834 imp=+14.6% sims=971 [1163s]  | elapsed 102.2m eta 49.9m
+[10:59:52] (89/131) done  ga__tv_switch__run00.json  fit=0.6438 imp=+19.5% sims=444 [447s]  | elapsed 102.5m eta 48.4m
+[11:00:58] (90/131) done  qiga__tv_peak__run08.json  fit=0.7393 imp=+7.6% sims=984 [1141s]  | elapsed 103.7m eta 47.2m
+[11:01:36] (91/131) done  qiga__tv_peak__run09.json  fit=0.6985 imp=+12.7% sims=994 [1122s]  | elapsed 104.3m eta 45.8m
+[11:01:40] (92/131) done  qiga__tv_peak__run07.json  fit=0.7045 imp=+11.9% sims=962 [1195s]  | elapsed 104.3m eta 44.2m
+[11:03:33] (93/131) done  ga__tv_switch__run02.json  fit=0.6792 imp=+15.1% sims=422 [435s]  | elapsed 106.2m eta 43.4m
+[11:04:59] (94/131) done  ga__tv_switch__run01.json  fit=0.6524 imp=+18.5% sims=501 [535s]  | elapsed 107.7m eta 42.4m
+[11:05:20] (95/131) done  ga__tv_switch__run03.json  fit=0.6651 imp=+16.9% sims=488 [503s]  | elapsed 108.0m eta 40.9m
+[11:06:53] (96/131) done  ga__tv_switch__run06.json  fit=0.6954 imp=+13.1% sims=500 [444s]  | elapsed 109.6m eta 39.9m
+[11:06:58] (97/131) done  ga__tv_switch__run04.json  fit=0.6595 imp=+17.6% sims=464 [487s]  | elapsed 109.6m eta 38.4m
+[11:08:00] (98/131) done  ga__tv_switch__run05.json  fit=0.6683 imp=+16.5% sims=498 [524s]  | elapsed 110.7m eta 37.3m
+[11:08:09] (99/131) done  ga__tv_switch__run07.json  fit=0.6315 imp=+21.1% sims=466 [498s]  | elapsed 110.8m eta 35.8m
+[11:08:48] (100/131) done  ga__tv_switch__run09.json  fit=0.6697 imp=+16.3% sims=446 [433s]  | elapsed 111.5m eta 34.6m
+[11:08:53] (101/131) done  ga__tv_switch__run08.json  fit=0.6166 imp=+22.9% sims=477 [475s]  | elapsed 111.6m eta 33.1m
+[11:20:17] (102/131) done  qiga__tv_switch__run00.json  fit=0.6548 imp=+18.1% sims=1016 [1117s]  | elapsed 123.0m eta 35.0m
+[11:21:28] (103/131) done  qiga__tv_switch__run01.json  fit=0.6462 imp=+19.2% sims=947 [1075s]  | elapsed 124.2m eta 33.8m
+[11:23:29] (104/131) done  qiga__tv_switch__run02.json  fit=0.6824 imp=+14.7% sims=991 [1110s]  | elapsed 126.2m eta 32.8m
+[11:23:30] (105/131) done  qiga__tv_switch__run06.json  fit=0.7077 imp=+11.5% sims=968 [929s]  | elapsed 126.2m eta 31.2m
+[11:24:36] (106/131) done  qiga__tv_switch__run03.json  fit=0.6498 imp=+18.8% sims=1007 [1156s]  | elapsed 127.3m eta 30.0m
+[11:24:45] (107/131) done  qiga__tv_switch__run04.json  fit=0.6049 imp=+24.4% sims=942 [1072s]  | elapsed 127.4m eta 28.6m
+[11:24:49] (108/131) done  qiga__tv_switch__run05.json  fit=0.6274 imp=+21.6% sims=950 [1071s]  | elapsed 127.5m eta 27.2m
+[11:25:42] (109/131) done  qiga__tv_switch__run07.json  fit=0.6272 imp=+21.6% sims=937 [1053s]  | elapsed 128.4m eta 25.9m
+[11:26:12] (110/131) done  qiga__tv_switch__run09.json  fit=0.6657 imp=+16.8% sims=985 [1038s]  | elapsed 128.9m eta 24.6m
+[11:26:58] (111/131) done  qiga__tv_switch__run08.json  fit=0.6054 imp=+24.3% sims=994 [1089s]  | elapsed 129.6m eta 23.4m
+[11:28:18] (112/131) done  ga__tv_surge__run00.json  fit=0.7479 imp=+6.5% sims=443 [481s]  | elapsed 131.0m eta 22.2m
+[11:29:49] (113/131) done  ga__tv_surge__run01.json  fit=0.6800 imp=+15.0% sims=435 [500s]  | elapsed 132.5m eta 21.1m
+[11:30:36] (114/131) done  ga__tv_surge__run03.json  fit=0.6955 imp=+13.1% sims=395 [427s]  | elapsed 133.3m eta 19.9m
+[11:31:54] (115/131) done  ga__tv_surge__run02.json  fit=0.6396 imp=+20.0% sims=464 [505s]  | elapsed 134.6m eta 18.7m
+[11:32:11] (116/131) done  ga__tv_surge__run06.json  fit=0.7122 imp=+11.0% sims=462 [443s]  | elapsed 134.9m eta 17.4m
+[11:32:55] (117/131) done  ga__tv_surge__run04.json  fit=0.7856 imp=+1.8% sims=464 [499s]  | elapsed 135.6m eta 16.2m
+[11:34:00] (118/131) done  ga__tv_surge__run09.json  fit=0.6504 imp=+18.7% sims=402 [422s]  | elapsed 136.7m eta 15.1m
+[11:34:01] (119/131) done  ga__tv_surge__run05.json  fit=0.7826 imp=+2.2% sims=498 [555s]  | elapsed 136.7m eta 13.8m
+[11:35:10] (120/131) done  ga__tv_surge__run08.json  fit=0.7269 imp=+9.1% sims=510 [539s]  | elapsed 137.9m eta 12.6m
+[11:35:13] (121/131) done  ga__tv_surge__run07.json  fit=0.7208 imp=+9.9% sims=509 [571s]  | elapsed 137.9m eta 11.4m
+[11:45:25] (122/131) done  qiga__tv_surge__run00.json  fit=0.6323 imp=+21.0% sims=925 [1027s]  | elapsed 148.1m eta 10.9m
+[11:47:49] (123/131) done  qiga__tv_surge__run01.json  fit=0.6706 imp=+16.2% sims=910 [1080s]  | elapsed 150.5m eta 9.8m
+[11:49:09] (124/131) done  qiga__tv_surge__run04.json  fit=0.7834 imp=+2.1% sims=904 [1018s]  | elapsed 151.8m eta 8.6m
+[11:49:43] (125/131) done  qiga__tv_surge__run02.json  fit=0.6550 imp=+18.1% sims=990 [1146s]  | elapsed 152.4m eta 7.3m
+[11:50:12] (126/131) done  qiga__tv_surge__run05.json  fit=0.7705 imp=+3.7% sims=951 [1036s]  | elapsed 152.9m eta 6.1m
+[11:50:23] (127/131) done  qiga__tv_surge__run06.json  fit=0.6600 imp=+17.5% sims=998 [983s]  | elapsed 153.1m eta 4.8m
+[11:50:38] (128/131) done  qiga__tv_surge__run03.json  fit=0.6719 imp=+16.0% sims=1001 [1124s]  | elapsed 153.3m eta 3.6m
+[11:51:00] (129/131) done  qiga__tv_surge__run08.json  fit=0.7356 imp=+8.0% sims=916 [950s]  | elapsed 153.7m eta 2.4m
+[11:51:42] (130/131) done  qiga__tv_surge__run07.json  fit=0.7298 imp=+8.8% sims=972 [1062s]  | elapsed 154.4m eta 1.2m
+[11:52:18] (131/131) done  qiga__tv_surge__run09.json  fit=0.6788 imp=+15.2% sims=1015 [1025s]  | elapsed 155.0m eta 0.0m
+[11:52:18] CAMPAIGN COMPLETE in 155.0 minutes
+[05:20:00] ====================================================================
+[05:20:00] CAMPAIGN START  tasks=140  pending=2  processes=10
+[05:20:00] weights={'waiting_time': 0.3, 'queue_length': 0.2, 'travel_time': 0.15, 'throughput': 0.1, 'co2': 0.1, 'stops': 0.15}
+[05:20:00] GA gens=50 pop=20 | QIGA gens=50 pop=20
+[05:20:00] ====================================================================
+[05:23:29] (1/2) done  ga__high__run08.json  fit=0.7322 imp=+8.5% sims=339 [209s]  | elapsed 3.5m eta 3.5m
+[05:24:35] (2/2) done  ga__high__run07.json  fit=0.7772 imp=+2.8% sims=458 [274s]  | elapsed 4.6m eta 0.0m
+[05:24:35] CAMPAIGN COMPLETE in 4.6 minutes

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Demand scenario: high  [family: steady]
+     Heavy demand with sustained queue formation
+     Demand profile (veh/h per approach):
+           0 -  1020 s : {'N': 1100, 'S': 1100, 'E': 1100, 'W': 1100}
+     Design (surveyed mean) flows used to size the fixed-time
+     plan: {'N': 1100, 'S': 1100, 'E': 1100, 'W': 1100}
+     Turn split: {'right': 0.2, 'through': 0.6, 'left': 0.2}
+     Arrivals are Poisson; randomness comes from the SUMO seed. -->
+<routes>
+    <vType id="car" vClass="passenger" emissionClass="HBEFA3/PC_G_EU4" length="4.5" minGap="2.5" maxSpeed="13.89" accel="2.6" decel="4.5" sigma="0.5" tau="1.0"/>
+    <route id="r_N_right" edges="N_in W_out"/>
+    <route id="r_N_through" edges="N_in S_out"/>
+    <route id="r_N_left" edges="N_in E_out"/>
+    <route id="r_E_right" edges="E_in N_out"/>
+    <route id="r_E_through" edges="E_in W_out"/>
+    <route id="r_E_left" edges="E_in S_out"/>
+    <route id="r_S_right" edges="S_in E_out"/>
+    <route id="r_S_through" edges="S_in N_out"/>
+    <route id="r_S_left" edges="S_in W_out"/>
+    <route id="r_W_right" edges="W_in S_out"/>
+    <route id="r_W_through" edges="W_in E_out"/>
+    <route id="r_W_left" edges="W_in N_out"/>
+    <flow id="f0_N_right" type="car" route="r_N_right" begin="0" end="1020" period="exp(0.061111)" departLane="best" departSpeed="max"/>
+    <flow id="f1_N_through" type="car" route="r_N_through" begin="0" end="1020" period="exp(0.183333)" departLane="best" departSpeed="max"/>
+    <flow id="f2_N_left" type="car" route="r_N_left" begin="0" end="1020" period="exp(0.061111)" departLane="best" departSpeed="max"/>
+    <flow id="f3_E_right" type="car" route="r_E_right" begin="0" end="1020" period="exp(0.061111)" departLane="best" departSpeed="max"/>
+    <flow id="f4_E_through" type="car" route="r_E_through" begin="0" end="1020" period="exp(0.183333)" departLane="best" departSpeed="max"/>
+    <flow id="f5_E_left" type="car" route="r_E_left" begin="0" end="1020" period="exp(0.061111)" departLane="best" departSpeed="max"/>
+    <flow id="f6_S_right" type="car" route="r_S_right" begin="0" end="1020" period="exp(0.061111)" departLane="best" departSpeed="max"/>
+    <flow id="f7_S_through" type="car" route="r_S_through" begin="0" end="1020" period="exp(0.183333)" departLane="best" departSpeed="max"/>
+    <flow id="f8_S_left" type="car" route="r_S_left" begin="0" end="1020" period="exp(0.061111)" departLane="best" departSpeed="max"/>
+    <flow id="f9_W_right" type="car" route="r_W_right" begin="0" end="1020" period="exp(0.061111)" departLane="best" departSpeed="max"/>
+    <flow id="f10_W_through" type="car" route="r_W_through" begin="0" end="1020" period="exp(0.183333)" departLane="best" departSpeed="max"/>
+    <flow id="f11_W_left" type="car" route="r_W_left" begin="0" end="1020" period="exp(0.061111)" departLane="best" departSpeed="max"/>
+</routes>

@@ -1,0 +1,121 @@
+{
+  "low": {
+    "greens": [
+      12,
+      10,
+      12,
+      10
+    ],
+    "family": "steady",
+    "test_metrics": {
+      "waiting_time": 19.410805615262497,
+      "queue_length": 6.328888888888889,
+      "travel_time": 63.716855121081025,
+      "throughput": 1075.2,
+      "co2": 161.7823708849698,
+      "stops": 0.7816035052953236
+    }
+  },
+  "medium": {
+    "greens": [
+      12,
+      10,
+      12,
+      10
+    ],
+    "family": "steady",
+    "test_metrics": {
+      "waiting_time": 21.47418441567367,
+      "queue_length": 16.39,
+      "travel_time": 66.59796672395075,
+      "throughput": 2523.2,
+      "co2": 171.02064955456223,
+      "stops": 0.847369736347456
+    }
+  },
+  "high": {
+    "greens": [
+      19,
+      13,
+      19,
+      13
+    ],
+    "family": "steady",
+    "test_metrics": {
+      "waiting_time": 31.15983675095101,
+      "queue_length": 38.730000000000004,
+      "travel_time": 77.6938434277776,
+      "throughput": 3955.2,
+      "co2": 200.7248177974176,
+      "stops": 0.900783120588121
+    }
+  },
+  "asymmetric": {
+    "greens": [
+      20,
+      13,
+      10,
+      10
+    ],
+    "family": "steady",
+    "test_metrics": {
+      "waiting_time": 24.64426093473343,
+      "queue_length": 21.24222222222222,
+      "travel_time": 70.8532963250127,
+      "throughput": 2795.2,
+      "co2": 182.5098088989868,
+      "stops": 0.8744149243011945
+    }
+  },
+  "tv_peak": {
+    "greens": [
+      18,
+      12,
+      18,
+      12
+    ],
+    "family": "time_varying",
+    "test_metrics": {
+      "waiting_time": 43.71797345154246,
+      "queue_length": 50.65666666666667,
+      "travel_time": 93.04347414017359,
+      "throughput": 3932.8,
+      "co2": 241.98828495763013,
+      "stops": 1.1721665331270124
+    }
+  },
+  "tv_switch": {
+    "greens": [
+      16,
+      11,
+      16,
+      11
+    ],
+    "family": "time_varying",
+    "test_metrics": {
+      "waiting_time": 44.80869910844467,
+      "queue_length": 49.12444444444444,
+      "travel_time": 94.39679662877703,
+      "throughput": 3512.8,
+      "co2": 245.25497590219643,
+      "stops": 1.2452731803225319
+    }
+  },
+  "tv_surge": {
+    "greens": [
+      17,
+      12,
+      17,
+      12
+    ],
+    "family": "time_varying",
+    "test_metrics": {
+      "waiting_time": 44.441877541256595,
+      "queue_length": 50.28666666666667,
+      "travel_time": 93.86767756250197,
+      "throughput": 3874.4,
+      "co2": 243.98964031393643,
+      "stops": 1.207532970871954
+    }
+  }
+}

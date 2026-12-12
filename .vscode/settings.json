@@ -1,0 +1,30 @@
+{
+    // Treat src as an import root, so Pylance resolves "from config import ..."
+    // without underlining it as an error.
+    "python.analysis.extraPaths": [
+        "./src"
+    ],
+    "python.autoComplete.extraPaths": [
+        "./src"
+    ],
+    // Any terminal you open starts in src, which is where everything runs from.
+    "python.terminal.executeInFileDir": true,
+    "terminal.integrated.cwd": "${workspaceFolder}/src",
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/*.pyc": true
+    },
+    // Result files are numerous and never edited by hand; hiding them keeps
+    // the explorer readable. Delete this block if you want to browse them.
+    "files.watcherExclude": {
+        "**/results/raw/**": true
+    },
+    "editor.rulers": [
+        79
+    ],
+    "editor.renderWhitespace": "selection",
+    "[python]": {
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true
+    }
+}

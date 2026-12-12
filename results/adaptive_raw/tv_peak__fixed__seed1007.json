@@ -1,0 +1,32 @@
+{
+  "scenario": "tv_peak",
+  "family": "time_varying",
+  "mode": "fixed",
+  "seed": 1007,
+  "window_s": 180,
+  "cycle_cap_s": 110.0,
+  "metrics": {
+    "waiting_time": 42.68700787401575,
+    "queue_length": 50.88333333333333,
+    "travel_time": 91.81102362204724,
+    "throughput": 4064.0,
+    "co2": 237.83275594488188,
+    "stops": 1.155511811023622
+  },
+  "n_completed": 1016,
+  "n_replans": 0,
+  "applied_plans": [
+    [
+      0.0,
+      [
+        18,
+        12,
+        18,
+        12
+      ]
+    ]
+  ],
+  "decision_time_ms_mean": 0.0,
+  "decision_time_ms_max": 0.0,
+  "wallclock_s": 1.2087931632995605
+}

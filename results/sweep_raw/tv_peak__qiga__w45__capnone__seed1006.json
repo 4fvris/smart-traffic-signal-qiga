@@ -1,0 +1,22 @@
+{
+  "scenario": "tv_peak",
+  "mode": "qiga",
+  "window_s": 45,
+  "cycle_cap_s": null,
+  "seed": 1006,
+  "metrics": {
+    "waiting_time": 41.9393605292172,
+    "queue_length": 44.01111111111111,
+    "travel_time": 90.27342888643881,
+    "throughput": 3628.0,
+    "co2": 234.66080942668137,
+    "stops": 1.115766262403528
+  },
+  "n_replans": 13,
+  "cycle_min": 62,
+  "cycle_max": 121,
+  "cycle_mean": 75.71428571428571,
+  "decision_time_ms_mean": 156.58603636653754,
+  "decision_time_ms_max": 199.58159999805503,
+  "wallclock_s": 4.535979986190796
+}

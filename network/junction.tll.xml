@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Signal program for junction C: a four-phase FULLY PROTECTED plan.
+
+    State strings are 16 characters, one per controlled link, grouped as
+        [N: 0-3][E: 4-7][S: 8-11][W: 12-15]
+    and within each block ordered  right, through, through, left.
+
+    Phase structure (12 program phases = 4 green + 4 yellow + 4 all-red):
+
+        idx  name              movements released
+        ========================================================
+         0   A green   (g1)    N+S through and right
+         1   A yellow          3 s
+         2   all-red           2 s
+         3   B green   (g2)    N+S protected left
+         4   B yellow          3 s
+         5   all-red           2 s
+         6   C green   (g3)    E+W through and right
+         7   C yellow          3 s
+         8   all-red           2 s
+         9   D green   (g4)    E+W protected left
+        10   D yellow          3 s
+        11   all-red           2 s
+
+    Every movement is protected, so all green indications use uppercase 'G'
+    (priority) rather than 'g' (permissive) - no movement is ever asked to
+    yield to opposing traffic.
+
+    Total lost time per cycle  L = 4 x (3 + 2) = 20 s.
+    Cycle length               C = g1 + g2 + g3 + g4 + 20.
+
+    The four green durations below are placeholders only. They are the
+    decision variables of the optimisation and are overwritten at runtime via
+    TraCI (setPhaseDuration / setProgramLogic) for every candidate solution.
+-->
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+
+    <tlLogic id="C" type="static" programID="0" offset="0">
+
+        <!-- Phase A : North-South through + right -->
+        <phase duration="30" state="GGGrrrrrGGGrrrrr" name="A_green"/>
+        <phase duration="3"  state="yyyrrrrryyyrrrrr" name="A_yellow"/>
+        <phase duration="2"  state="rrrrrrrrrrrrrrrr" name="A_allred"/>
+
+        <!-- Phase B : North-South protected left -->
+        <phase duration="15" state="rrrGrrrrrrrGrrrr" name="B_green"/>
+        <phase duration="3"  state="rrryrrrrrrryrrrr" name="B_yellow"/>
+        <phase duration="2"  state="rrrrrrrrrrrrrrrr" name="B_allred"/>
+
+        <!-- Phase C : East-West through + right -->
+        <phase duration="30" state="rrrrGGGrrrrrGGGr" name="C_green"/>
+        <phase duration="3"  state="rrrryyyrrrrryyyr" name="C_yellow"/>
+        <phase duration="2"  state="rrrrrrrrrrrrrrrr" name="C_allred"/>
+
+        <!-- Phase D : East-West protected left -->
+        <phase duration="15" state="rrrrrrrGrrrrrrrG" name="D_green"/>
+        <phase duration="3"  state="rrrrrrryrrrrrrry" name="D_yellow"/>
+        <phase duration="2"  state="rrrrrrrrrrrrrrrr" name="D_allred"/>
+
+    </tlLogic>
+
+</additional>

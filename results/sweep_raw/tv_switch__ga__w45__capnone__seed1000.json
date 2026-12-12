@@ -1,0 +1,22 @@
+{
+  "scenario": "tv_switch",
+  "mode": "ga",
+  "window_s": 45,
+  "cycle_cap_s": null,
+  "seed": 1000,
+  "metrics": {
+    "waiting_time": 37.23632130384168,
+    "queue_length": 38.43333333333333,
+    "travel_time": 85.19906868451687,
+    "throughput": 3436.0,
+    "co2": 220.81471108265424,
+    "stops": 0.9639115250291036
+  },
+  "n_replans": 11,
+  "cycle_min": 65,
+  "cycle_max": 115,
+  "cycle_mean": 91.25,
+  "decision_time_ms_mean": 177.0154590922175,
+  "decision_time_ms_max": 192.027600001893,
+  "wallclock_s": 5.018203020095825
+}

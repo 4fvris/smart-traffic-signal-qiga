@@ -1,0 +1,32 @@
+{
+  "scenario": "medium",
+  "family": "steady",
+  "mode": "fixed",
+  "seed": 1004,
+  "window_s": 180,
+  "cycle_cap_s": 110.0,
+  "metrics": {
+    "waiting_time": 21.8078125,
+    "queue_length": 17.083333333333332,
+    "travel_time": 67.0140625,
+    "throughput": 2560.0,
+    "co2": 171.7425825625,
+    "stops": 0.8390625
+  },
+  "n_completed": 640,
+  "n_replans": 0,
+  "applied_plans": [
+    [
+      0.0,
+      [
+        12,
+        10,
+        12,
+        10
+      ]
+    ]
+  ],
+  "decision_time_ms_mean": 0.0,
+  "decision_time_ms_max": 0.0,
+  "wallclock_s": 0.7743284702301025
+}

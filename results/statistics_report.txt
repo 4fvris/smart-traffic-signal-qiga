@@ -1,0 +1,103 @@
+loaded 140 completed experiments
+
+========================================================================================
+TABLE 1 — Improvement over the Webster fixed-time baseline (%)
+           mean ± standard deviation across independent runs
+========================================================================================
+scenario     family         n       GA (train)    QIGA (train)      GA (test)     QIGA (test)
+----------------------------------------------------------------------------------------
+low          steady        10      +8.2 ±  4.1     +6.6 ±  5.0    -0.5 ±  2.1     -2.4 ±  2.4
+medium       steady        10      +1.8 ±  3.9     +1.5 ±  5.0    -3.3 ±  2.5     -1.8 ±  2.5
+high         steady        10      +1.8 ±  3.6     +3.5 ±  2.5    -3.6 ±  3.4     -1.2 ±  2.2
+asymmetric   steady        10      +9.1 ±  6.4     +9.6 ±  6.0    -0.1 ±  4.4     -0.9 ±  5.8
+tv_peak      time_varying  10     +10.6 ±  4.6    +12.2 ±  3.2    +4.2 ±  2.4     +6.2 ±  2.6
+tv_switch    time_varying  10     +17.7 ±  2.9    +19.1 ±  4.1    +6.8 ±  2.7     +8.7 ±  2.6
+tv_surge     time_varying  10     +10.7 ±  6.2    +12.7 ±  6.5    +2.6 ±  6.3     +5.2 ±  2.9
+
+========================================================================================
+TABLE 2 - QIGA vs GA, Wilcoxon signed-rank (paired, two-sided)
+           Held-out test performance. Runs are paired by training seed.
+========================================================================================
+scenario        GA mean  QIGA mean     diff        W         p   verdict
+----------------------------------------------------------------------------------------
+low                -0.5       -2.4     -1.9      8.0    0.0488   GA better (p<0.05)
+medium             -3.3       -1.8     +1.5      6.0    0.0547   no significant difference (8/10 to QIGA)
+high               -3.6       -1.2     +2.4     10.0    0.0840   no significant difference (7/10 to QIGA)
+asymmetric         -0.1       -0.9     -0.8     17.0    0.3223   no significant difference (3/10 to QIGA)
+tv_peak             4.2        6.2     +2.0     12.0    0.1309   no significant difference (7/10 to QIGA)
+tv_switch           6.8        8.7     +1.9     17.0    0.3223   no significant difference (7/10 to QIGA)
+tv_surge            2.6        5.2     +2.7     10.0    0.0840   no significant difference (7/10 to QIGA)
+
+========================================================================================
+TABLE 3 — Comparison at EQUAL SIMULATION BUDGET (best fitness; lower is better)
+           QIGA evaluates more unique candidates per generation, so a
+           generation-matched comparison would favour it unfairly
+========================================================================================
+scenario     method          200         400         600
+----------------------------------------------------------------------------------------
+low          ga           0.7817      0.7351      0.7346
+low          qiga         0.9285      0.8444      0.7889
+medium       ga           0.8179      0.7941      0.7853
+medium       qiga         0.9648      0.8699      0.8321
+high         ga           0.8145      0.7886      0.7859
+high         qiga         0.8770      0.8127      0.7871
+asymmetric   ga           0.7475      0.7282      0.7276
+asymmetric   qiga         0.8624      0.7710      0.7406
+tv_peak      ga           0.7322      0.7212      0.7151
+tv_peak      qiga         0.7747      0.7431      0.7168
+tv_switch    ga           0.6712      0.6581      0.6581
+tv_switch    qiga         0.7215      0.6833      0.6615
+tv_surge     ga           0.7220      0.7145      0.7141
+tv_surge     qiga         0.7663      0.7287      0.7095
+
+========================================================================================
+TABLE 4 — Generalisation: training vs held-out test performance (%)
+           A large positive gap indicates overfitting to the training traffic
+========================================================================================
+scenario     method      train      test       gap
+----------------------------------------------------------------------------------------
+low          ga            8.2      -0.5      +8.6
+low          qiga          6.6      -2.4      +9.0
+medium       ga            1.8      -3.3      +5.1
+medium       qiga          1.5      -1.8      +3.3
+high         ga            1.8      -3.6      +5.4
+high         qiga          3.5      -1.2      +4.7
+asymmetric   ga            9.1      -0.1      +9.1
+asymmetric   qiga          9.6      -0.9     +10.5
+tv_peak      ga           10.6       4.2      +6.4
+tv_peak      qiga         12.2       6.2      +6.0
+tv_switch    ga           17.7       6.8     +10.9
+tv_switch    qiga         19.1       8.7     +10.4
+tv_surge     ga           10.7       2.6      +8.2
+tv_surge     qiga         12.7       5.2      +7.4
+
+========================================================================================
+TABLE 5 — Search diversity: unique candidate solutions evaluated
+           A low ratio means the population kept regenerating solutions
+           it had already tried, i.e. premature convergence
+========================================================================================
+scenario     method    requests  unique sims   unique %
+----------------------------------------------------------------------------------------
+low          ga            1020          486      47.7%
+low          qiga          1020          965      94.6%
+medium       ga            1020          485      47.6%
+medium       qiga          1020          948      92.9%
+high         ga            1020          455      44.6%
+high         qiga          1020          956      93.7%
+asymmetric   ga            1020          467      45.8%
+asymmetric   qiga          1020          979      96.0%
+tv_peak      ga            1020          479      47.0%
+tv_peak      qiga          1020          970      95.1%
+tv_switch    ga            1020          471      46.1%
+tv_switch    qiga          1020          974      95.5%
+tv_surge     ga            1020          458      44.9%
+tv_surge     qiga          1020          958      93.9%
+
+========================================================================================
+TABLE 6 — Pooled by scenario family (held-out test performance, %)
+========================================================================================
+  steady (validation control)   GA   -1.9 ±  3.5   QIGA   -1.6 ±  3.5   n=40
+                                Wilcoxon signed-rank W=370.0, p=0.7802  ->  not significant
+  time-varying (primary test)   GA   +4.5 ±  4.4   QIGA   +6.7 ±  3.0   n=30
+                                Wilcoxon signed-rank W=102.0, p=0.0062  ->  SIGNIFICANT
+

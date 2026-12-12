@@ -1,0 +1,118 @@
+{
+    // One-click run configurations for the FYP system.
+    // Press F5, or pick a configuration from the Run and Debug panel.
+    //
+    // Every configuration sets cwd to the src folder, because the modules
+    // import each other by plain name (from config import ...).
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "1 · Launch GUI",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/gui.py",
+            "cwd": "${workspaceFolder}/src",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "2 · Check setup (all scenarios)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/simulation.py",
+            "cwd": "${workspaceFolder}/src",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "3 · Webster baseline (all scenarios)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/fixed_time.py",
+            "cwd": "${workspaceFolder}/src",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "4 · Statistics report",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/stats.py",
+            "cwd": "${workspaceFolder}/src",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "5 · Generate report figures",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/figures.py",
+            "cwd": "${workspaceFolder}/src",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "6 · Visualise in SUMO-GUI (prompts)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/visualise.py",
+            "cwd": "${workspaceFolder}/src",
+            "console": "integratedTerminal",
+            "args": [
+                "${input:scenario}",
+                "${input:plan}"
+            ]
+        },
+        {
+            "name": "7 · Adaptive controller comparison",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/adaptive.py",
+            "cwd": "${workspaceFolder}/src",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "8 · FULL EXPERIMENT CAMPAIGN (hours)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/experiment.py",
+            "cwd": "${workspaceFolder}/src",
+            "console": "integratedTerminal",
+            "env": {
+                "N_PROC": "10"
+            }
+        },
+        {
+            "name": "9 · Run current file",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "cwd": "${workspaceFolder}/src",
+            "console": "integratedTerminal"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "scenario",
+            "type": "pickString",
+            "description": "Traffic scenario",
+            "options": [
+                "low",
+                "medium",
+                "high",
+                "asymmetric",
+                "tv_peak",
+                "tv_switch",
+                "tv_surge"
+            ],
+            "default": "tv_switch"
+        },
+        {
+            "id": "plan",
+            "type": "pickString",
+            "description": "Signal timing plan to apply",
+            "options": [
+                "webster",
+                "best",
+                "default"
+            ],
+            "default": "webster"
+        }
+    ]
+}

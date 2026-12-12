@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <input>
+        <net-file value="../network/junction.net.xml"/>
+        <route-files value="../demand/tv_peak.rou.xml"/>
+    </input>
+    <time>
+        <begin value="0"/>
+        <step-length value="1.0"/>
+    </time>
+    <report>
+        <no-step-log value="true"/>
+        <no-warnings value="true"/>
+        <duration-log.disable value="true"/>
+    </report>
+    <processing>
+        <max-depart-delay value="600"/>
+        <time-to-teleport value="300"/>
+        <collision.action value="warn"/>
+    </processing>
+</configuration>

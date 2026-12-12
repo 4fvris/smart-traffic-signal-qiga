@@ -1,0 +1,44 @@
+[05:36:14] ====================================================================
+[05:36:14] WINDOW SWEEP START  tasks=930  pending=930  processes=10
+[05:36:14] windows=[45, 60, 90, 120, 180]  caps=['110', 'none']  modes=['webster', 'ga', 'qiga']
+[05:36:14] scenarios=['tv_peak', 'tv_switch', 'tv_surge']  seeds=10
+[05:36:14] ====================================================================
+[05:36:19] (25/930) done  tv_surge__fixed__seed1003.json  wait=46.4 replans=0 cyc=78 [1s]  | elapsed 0.1m eta 3.4m
+[05:36:22] (50/930) done  tv_peak__webster__w45__capnone__seed1005.json  wait=60.6 replans=9 cyc=236 [1s]  | elapsed 0.1m eta 2.4m
+[05:36:25] (75/930) done  tv_peak__webster__w90__cap110__seed1001.json  wait=38.9 replans=11 cyc=111 [1s]  | elapsed 0.2m eta 2.2m
+[05:36:28] (100/930) done  tv_peak__webster__w120__cap110__seed1007.json  wait=39.8 replans=7 cyc=110 [1s]  | elapsed 0.2m eta 2.0m
+[05:36:32] (125/930) done  tv_peak__webster__w180__capnone__seed1004.json  wait=45.1 replans=4 cyc=247 [1s]  | elapsed 0.3m eta 2.0m
+[05:36:43] (150/930) done  tv_peak__ga__w45__capnone__seed1007.json  wait=58.7 replans=13 cyc=113 [6s]  | elapsed 0.5m eta 2.5m
+[05:36:55] (175/930) done  tv_peak__ga__w90__cap110__seed1006.json  wait=38.9 replans=10 cyc=110 [3s]  | elapsed 0.7m eta 3.0m
+[05:37:01] (200/930) done  tv_peak__ga__w120__cap110__seed1008.json  wait=38.0 replans=8 cyc=110 [2s]  | elapsed 0.8m eta 2.9m
+[05:37:07] (225/930) done  tv_peak__ga__w180__capnone__seed1004.json  wait=44.5 replans=5 cyc=121 [2s]  | elapsed 0.9m eta 2.8m
+[05:37:17] (250/930) done  tv_peak__qiga__w45__capnone__seed1008.json  wait=42.9 replans=11 cyc=159 [5s]  | elapsed 1.1m eta 2.9m
+[05:37:27] (275/930) done  tv_peak__qiga__w90__cap110__seed1006.json  wait=37.9 replans=11 cyc=110 [3s]  | elapsed 1.2m eta 2.9m
+[05:37:33] (300/930) done  tv_peak__qiga__w120__cap110__seed1008.json  wait=37.5 replans=8 cyc=110 [2s]  | elapsed 1.3m eta 2.8m
+[05:37:39] (325/930) done  tv_peak__qiga__w180__capnone__seed1003.json  wait=47.8 replans=5 cyc=109 [2s]  | elapsed 1.4m eta 2.6m
+[05:37:41] (350/930) done  tv_switch__webster__w45__capnone__seed1009.json  wait=33.5 replans=11 cyc=132 [1s]  | elapsed 1.5m eta 2.4m
+[05:37:44] (375/930) done  tv_switch__webster__w90__cap110__seed1003.json  wait=32.4 replans=11 cyc=107 [1s]  | elapsed 1.5m eta 2.2m
+[05:37:47] (400/930) done  tv_switch__webster__w120__cap110__seed1007.json  wait=44.7 replans=8 cyc=101 [1s]  | elapsed 1.5m eta 2.1m
+[05:37:49] (425/930) done  tv_switch__webster__w180__capnone__seed1006.json  wait=37.9 replans=5 cyc=92 [1s]  | elapsed 1.6m eta 1.9m
+[05:38:00] (450/930) done  tv_switch__ga__w45__capnone__seed1008.json  wait=43.2 replans=10 cyc=143 [5s]  | elapsed 1.8m eta 1.9m
+[05:38:09] (475/930) done  tv_switch__ga__w90__cap110__seed1003.json  wait=38.7 replans=10 cyc=111 [3s]  | elapsed 1.9m eta 1.8m
+[05:38:15] (500/930) done  tv_switch__ga__w120__cap110__seed1009.json  wait=55.1 replans=8 cyc=110 [2s]  | elapsed 2.0m eta 1.7m
+[05:38:21] (525/930) done  tv_switch__ga__w180__capnone__seed1004.json  wait=54.3 replans=5 cyc=112 [2s]  | elapsed 2.1m eta 1.6m
+[05:38:30] (550/930) done  tv_switch__qiga__w45__capnone__seed1008.json  wait=37.8 replans=11 cyc=119 [4s]  | elapsed 2.3m eta 1.6m
+[05:38:39] (575/930) done  tv_switch__qiga__w90__cap110__seed1004.json  wait=39.5 replans=10 cyc=112 [3s]  | elapsed 2.4m eta 1.5m
+[05:38:44] (600/930) done  tv_switch__qiga__w120__cap110__seed1008.json  wait=49.7 replans=8 cyc=100 [2s]  | elapsed 2.5m eta 1.4m
+[05:38:50] (625/930) done  tv_switch__qiga__w180__capnone__seed1006.json  wait=42.1 replans=5 cyc=96 [2s]  | elapsed 2.6m eta 1.3m
+[05:38:53] (650/930) done  tv_surge__webster__w45__capnone__seed1007.json  wait=55.8 replans=11 cyc=236 [1s]  | elapsed 2.7m eta 1.1m
+[05:38:57] (675/930) done  tv_surge__webster__w90__cap110__seed1004.json  wait=43.3 replans=11 cyc=110 [1s]  | elapsed 2.7m eta 1.0m
+[05:38:59] (700/930) done  tv_surge__webster__w120__cap110__seed1007.json  wait=45.9 replans=8 cyc=110 [1s]  | elapsed 2.8m eta 0.9m
+[05:39:03] (725/930) done  tv_surge__webster__w180__capnone__seed1004.json  wait=61.2 replans=5 cyc=238 [1s]  | elapsed 2.8m eta 0.8m
+[05:39:12] (750/930) done  tv_surge__ga__w45__capnone__seed1009.json  wait=52.1 replans=14 cyc=111 [4s]  | elapsed 3.0m eta 0.7m
+[05:39:22] (775/930) done  tv_surge__ga__w90__cap110__seed1008.json  wait=42.7 replans=10 cyc=111 [3s]  | elapsed 3.1m eta 0.6m
+[05:39:28] (800/930) done  tv_surge__ga__w120__cap110__seed1009.json  wait=46.4 replans=8 cyc=111 [3s]  | elapsed 3.2m eta 0.5m
+[05:39:35] (825/930) done  tv_surge__ga__w180__capnone__seed1004.json  wait=55.3 replans=5 cyc=129 [2s]  | elapsed 3.3m eta 0.4m
+[05:39:44] (850/930) done  tv_surge__qiga__w45__capnone__seed1009.json  wait=54.3 replans=14 cyc=88 [5s]  | elapsed 3.5m eta 0.3m
+[05:39:54] (875/930) done  tv_surge__qiga__w90__cap110__seed1006.json  wait=46.9 replans=10 cyc=94 [3s]  | elapsed 3.7m eta 0.2m
+[05:40:00] (900/930) done  tv_surge__qiga__w120__cap110__seed1008.json  wait=38.7 replans=8 cyc=110 [2s]  | elapsed 3.8m eta 0.1m
+[05:40:05] (925/930) done  tv_surge__qiga__w180__capnone__seed1004.json  wait=54.7 replans=5 cyc=123 [2s]  | elapsed 3.9m eta 0.0m
+[05:40:06] SWEEP COMPLETE in 3.9 minutes
+[05:40:06] aggregate written to window_sweep_results.json  (900 rows)

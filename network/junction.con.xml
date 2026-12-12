@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Connection definitions for the synthetic four-way signalised intersection.
+
+    Every connection is given an EXPLICIT linkIndex. This is deliberate: the
+    signal state string in junction.tll.xml is positional, so each character
+    must map to a known movement. Letting netconvert assign indices implicitly
+    would make the signal program fragile and effectively unreadable.
+
+    Link index layout (16 controlled movements in total):
+
+        idx  approach  lane  movement   ->  exit
+        =============================================
+         0   N_in       0    right          W_out
+         1   N_in       1    through        S_out
+         2   N_in       2    through        S_out
+         3   N_in       3    left           E_out
+         4   E_in       0    right          N_out
+         5   E_in       1    through        W_out
+         6   E_in       2    through        W_out
+         7   E_in       3    left           S_out
+         8   S_in       0    right          E_out
+         9   S_in       1    through        N_out
+        10   S_in       2    through        N_out
+        11   S_in       3    left           W_out
+        12   W_in       0    right          S_out
+        13   W_in       1    through        E_out
+        14   W_in       2    through        E_out
+        15   W_in       3    left           N_out
+
+    Grouping is therefore [N: 0-3][E: 4-7][S: 8-11][W: 12-15], with each block
+    ordered right, through, through, left.
+-->
+<connections xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+
+    <!-- ===== North approach (travelling south) ===== -->
+    <connection from="N_in" to="W_out" fromLane="0" toLane="0" linkIndex="0"/>
+    <connection from="N_in" to="S_out" fromLane="1" toLane="1" linkIndex="1"/>
+    <connection from="N_in" to="S_out" fromLane="2" toLane="2" linkIndex="2"/>
+    <connection from="N_in" to="E_out" fromLane="3" toLane="3" linkIndex="3"/>
+
+    <!-- ===== East approach (travelling west) ===== -->
+    <connection from="E_in" to="N_out" fromLane="0" toLane="0" linkIndex="4"/>
+    <connection from="E_in" to="W_out" fromLane="1" toLane="1" linkIndex="5"/>
+    <connection from="E_in" to="W_out" fromLane="2" toLane="2" linkIndex="6"/>
+    <connection from="E_in" to="S_out" fromLane="3" toLane="3" linkIndex="7"/>
+
+    <!-- ===== South approach (travelling north) ===== -->
+    <connection from="S_in" to="E_out" fromLane="0" toLane="0" linkIndex="8"/>
+    <connection from="S_in" to="N_out" fromLane="1" toLane="1" linkIndex="9"/>
+    <connection from="S_in" to="N_out" fromLane="2" toLane="2" linkIndex="10"/>
+    <connection from="S_in" to="W_out" fromLane="3" toLane="3" linkIndex="11"/>
+
+    <!-- ===== West approach (travelling east) ===== -->
+    <connection from="W_in" to="S_out" fromLane="0" toLane="0" linkIndex="12"/>
+    <connection from="W_in" to="E_out" fromLane="1" toLane="1" linkIndex="13"/>
+    <connection from="W_in" to="E_out" fromLane="2" toLane="2" linkIndex="14"/>
+    <connection from="W_in" to="N_out" fromLane="3" toLane="3" linkIndex="15"/>
+
+</connections>
